@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Issue Book</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+<div class="container">
+    <div class="card">
+        <h2>Issue Book</h2>
+
+        <div class="message error" th:if="${message}" th:text="${message}"></div>
+
+        <form action="/library/issue" method="post">
+            <div class="form-group">
+                <label for="bookId">Book ID:</label>
+                <input type="text" id="bookId" name="bookId" required>
+            </div>
+
+            <div class="form-group">
+                <label for="studentId">Student ID:</label>
+                <input type="text" id="studentId" name="studentId" required>
+            </div>
+
+            <div class="form-group">
+                <label for="studentName">Student Name:</label>
+                <input type="text" id="studentName" name="studentName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="issueDate">Issue Date:</label>
+                <input type="date" id="issueDate" name="issueDate" required onchange="calculateDueDate()">
+            </div>
+
+            <div class="form-group">
+                <label for="dueDate">Due Date:</label>
+                <input type="date" id="dueDate" name="dueDate" readonly>
+            </div>
+
+            <button type="submit">Issue Book</button>
+
+             <div class="nav-links">
+                
+                <a href="/">Back to Home</a>
+                <a href="/library/return">Return Book</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+function calculateDueDate() {
+    const issueDateInput = document.getElementById('issueDate');
+    const dueDateInput = document.getElementById('dueDate');
+    
+    if (issueDateInput.value) {
+        const issueDate = new Date(issueDateInput.value);
+        const dueDate = new Date(issueDate);
+        dueDate.setDate(dueDate.getDate() + 15);
+        
+        // Format date to YYYY-MM-DD
+        const year = dueDate.getFullYear();
+        const month = String(dueDate.getMonth() + 1).padStart(2, '0');
+        const day = String(dueDate.getDate()).padStart(2, '0');
+        dueDateInput.value = `${year}-${month}-${day}`;
+    }
+}
+</script>
+
+</body>
+</html>

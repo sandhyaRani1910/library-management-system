@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Return Book Details</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+<div class="container">
+    <div class="card">
+        <h2>Book Returned Successfully</h2>
+
+        <div class="message success">Book has been returned successfully!</div>
+
+        <h3>Return Details</h3>
+
+        <div class="details">
+            <div class="detail-item">
+                <span class="detail-label">Book ID:</span>
+                <span class="detail-value" th:text="${record.bookId}"></span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Student ID:</span>
+                <span class="detail-value" th:text="${record.studentId}"></span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Student Name:</span>
+                <span class="detail-value" th:text="${record.studentName}"></span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Issue Date:</span>
+                <span class="detail-value" th:text="${record.issueDate}"></span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Due Date:</span>
+                <span class="detail-value" th:text="${record.dueDate}"></span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Return Date:</span>
+                <span class="detail-value" th:text="${record.returnDate}"></span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Fine:</span>
+                <span class="detail-value fine-amount">₹<span th:text="${record.fine}"></span></span>
+            </div>
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Return to Home</a>
+            <a href="/library/issue">Issue Book</a>
+            
+        </div>
+    </div>
+</div>
+</body>
+</html>

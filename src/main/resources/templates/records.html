@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<title>All Records</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+<div class="container">
+    <div class="card">
+        <h2>Library Records</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Book ID</th>
+                        <th>Student ID</th>
+                        <th>Student Name</th>
+                        <th>Issue Date</th>
+                        <th>Due Date</th>
+                        <th>Return Date</th>
+                        <th>Fine</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="r : ${records}">
+                        <td th:text="${r.bookId}"></td>
+                        <td th:text="${r.studentId}"></td>
+                        <td th:text="${r.studentName}"></td>
+                        <td th:text="${r.issueDate}"></td>
+                        <td th:text="${r.dueDate}"></td>
+                        <td th:text="${r.returnDate}"></td>
+                        <td>₹<span th:text="${r.fine}"></span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Back to Home</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
